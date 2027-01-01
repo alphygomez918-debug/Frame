@@ -20,12 +20,20 @@ if (year) {
 }
 
 if (orderForm && orderMessage) {
-    orderForm.addEventListener('submit', function (event) {
+    orderForm.addEventListener('submit', (event) => {
         event.preventDefault();
 
         const name = document.getElementById('name').value.trim();
         const item = document.getElementById('item').value;
-        orderMessage.textContent = `Thanks, ${name}! Your ${item} is on the pretend order list.`;
+
+        if (!name || !item) {
+            orderMessage.textContent = 'Please enter your name and choose an item.';
+            return;
+        }
+
+        orderMessage.textContent =
+            `Thanks, ${name}! Your ${item} is on the pretend order list.`;
+
         orderForm.reset();
     });
 }
